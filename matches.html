@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Live CombatMatch games in progress, open match tickets waiting for opponents, and recent verified results.">
+    <meta name="author" content="Jesus Cuevas">
+    <title>Match Finder &amp; Results | CombatMatch</title>
+    <link rel="stylesheet" href="stylesheets/style.css">
+</head>
+<body>
+
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<!-- ===== Site header and navigation (identical on every page) ===== -->
+<header>
+    <nav class="navbar" aria-label="Main navigation">
+        <div class="logo-col">
+            <a href="index.html" class="logo"><img src="images/logo.jpg" alt="CombatMatch home"></a>
+        </div>
+
+        <input type="checkbox" id="nav-toggle" class="nav-toggle">
+        <label for="nav-toggle" class="nav-toggle-label">
+            <span class="visually-hidden">Toggle navigation menu</span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </label>
+
+        <div class="nav-area">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="ladder.html">Ladder</a></li>
+                <li><a href="matches.html" class="active">Matches</a></li>
+                <li><a href="rules.html">Rules</a></li>
+                <li><a href="services.html">Support Services</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+</header>
+
+<!-- ===== Page banner ===== -->
+<section class="page-banner banner-matches">
+    <h1>Match Finder</h1>
+    <p>Open match tickets, live games in progress, and recent results waiting for verification.</p>
+</section>
+
+<main class="content" id="main-content">
+
+    <!-- Live matches -->
+    <section aria-labelledby="live-matches">
+        <h2 class="section-title" id="live-matches">
+            Live Matches
+            <span class="live-badge title-badge">3 Live</span>
+        </h2>
+
+        <article class="match-card live">
+            <h3 class="visually-hidden">Match: Phantom Force vs Iron Vanguard</h3>
+            <div class="teams">
+                Phantom Force <span>vs</span> Iron Vanguard<br>
+                <span>38W-4L &nbsp; vs &nbsp; 35W-7L</span>
+            </div>
+            <div class="meta">
+                <span class="live-badge">Live</span><br>
+                Search &amp; Destroy &mdash; Map 3<br>
+                Started 22 minutes ago
+            </div>
+        </article>
+
+        <article class="match-card live">
+            <h3 class="visually-hidden">Match: Apex Wolves vs Steel Curtain</h3>
+            <div class="teams">
+                Apex Wolves <span>vs</span> Steel Curtain<br>
+                <span>33W-8L &nbsp; vs &nbsp; 27W-13L</span>
+            </div>
+            <div class="meta">
+                <span class="live-badge">Live</span><br>
+                Hardpoint &mdash; Map 2<br>
+                Started 41 minutes ago
+            </div>
+        </article>
+
+        <article class="match-card live">
+            <h3 class="visually-hidden">Match: Crimson Edge vs Warpath</h3>
+            <div class="teams">
+                Crimson Edge <span>vs</span> Warpath<br>
+                <span>28W-12L &nbsp; vs &nbsp; 23W-17L</span>
+            </div>
+            <div class="meta">
+                <span class="live-badge">Live</span><br>
+                Control &mdash; Map 1<br>
+                Started 8 minutes ago
+            </div>
+        </article>
+    </section>
+
+    <!-- Open tickets -->
+    <section aria-labelledby="open-tickets">
+        <h2 class="section-title spaced" id="open-tickets">Open Match Tickets</h2>
+
+        <p class="lead">These teams are looking for opponents. This site has no live match server behind it,
+            so <strong>Accept</strong> and <strong>View</strong> open the contact form with your request &mdash;
+            platform staff confirm the fixture and post the lobby code by email.</p>
+
+        <table class="stack-table">
+            <caption class="visually-hidden">Teams currently seeking opponents</caption>
+            <thead>
+                <tr>
+                    <th scope="col">Team</th>
+                    <th scope="col">Region</th>
+                    <th scope="col">Game Mode</th>
+                    <th scope="col">Time Available</th>
+                    <th scope="col">Division</th>
+                    <th scope="col">Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td data-label="Team"><strong>Neon Reaper</strong> <span class="team-tag">NRPR &mdash; Div I</span></td>
+                    <td data-label="Region" class="muted">EU-West</td>
+                    <td data-label="Game Mode">Hardpoint</td>
+                    <td data-label="Time Available" class="muted">Today, 7:00 PM EST</td>
+                    <td data-label="Division" class="gold">Div I &mdash; 2,660 pts</td>
+                    <td data-label="Action"><a href="contact.html#contact-form" class="btn btn-sm" aria-label="Accept the open match against Neon Reaper">Accept</a></td>
+                </tr>
+                <tr>
+                    <td data-label="Team"><strong>Dark Matter</strong> <span class="team-tag">DKMT &mdash; Div II</span></td>
+                    <td data-label="Region" class="muted">NA-East</td>
+                    <td data-label="Game Mode">Search &amp; Destroy</td>
+                    <td data-label="Time Available" class="muted">Today, 9:00 PM EST</td>
+                    <td data-label="Division" class="muted">Div II &mdash; 1,980 pts</td>
+                    <td data-label="Action"><a href="contact.html#contact-form" class="btn btn-sm" aria-label="Accept the open match against Dark Matter">Accept</a></td>
+                </tr>
+                <tr>
+                    <td data-label="Team"><strong>Riot Command</strong> <span class="team-tag">RCMD &mdash; Div II</span></td>
+                    <td data-label="Region" class="muted">NA-West</td>
+                    <td data-label="Game Mode">CTF</td>
+                    <td data-label="Time Available" class="muted">Tomorrow, 3:00 PM PST</td>
+                    <td data-label="Division" class="muted">Div II &mdash; 1,750 pts</td>
+                    <td data-label="Action"><a href="contact.html#contact-form" class="btn btn-sm" aria-label="Accept the open match against Riot Command">Accept</a></td>
+                </tr>
+                <tr>
+                    <td data-label="Team"><strong>Zero Hour</strong> <span class="team-tag">ZRHR &mdash; Div III</span></td>
+                    <td data-label="Region" class="muted">LATAM</td>
+                    <td data-label="Game Mode">Hardpoint</td>
+                    <td data-label="Time Available" class="muted">Tomorrow, 6:00 PM CST</td>
+                    <td data-label="Division" class="muted">Div III &mdash; 980 pts</td>
+                    <td data-label="Action"><a href="contact.html#contact-form" class="btn btn-outline btn-sm" aria-label="View details for the open match with Zero Hour">View</a></td>
+                </tr>
+                <tr>
+                    <td data-label="Team"><strong>Outbreak Squad</strong> <span class="team-tag">OBSK &mdash; Open</span></td>
+                    <td data-label="Region" class="muted">NA-Central</td>
+                    <td data-label="Game Mode">Control</td>
+                    <td data-label="Time Available" class="muted">Sun Aug 2, 2:00 PM CST</td>
+                    <td data-label="Division" class="muted">Open &mdash; 320 pts</td>
+                    <td data-label="Action"><a href="contact.html#contact-form" class="btn btn-outline btn-sm" aria-label="View details for the open match with Outbreak Squad">View</a></td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <!-- Recent results -->
+    <section aria-labelledby="recent-results">
+        <h2 class="section-title spaced" id="recent-results">Recent Results</h2>
+
+        <article class="match-card">
+            <h3 class="visually-hidden">Match: Ghost Protocol vs Null Sector</h3>
+            <div class="teams">
+                <span class="winner">Ghost Protocol</span> <span>vs</span> Null Sector<br>
+                <span class="winner">Winner: Ghost Protocol &mdash; 3-1</span>
+            </div>
+            <div class="meta">
+                <span class="badge badge-verified">Verified</span><br>
+                Search &amp; Destroy<br>
+                <time datetime="2026-07-23">July 23, 2026</time>
+            </div>
+        </article>
+
+        <article class="match-card">
+            <h3 class="visually-hidden">Match: Apex Wolves vs Warpath</h3>
+            <div class="teams">
+                <span class="winner">Apex Wolves</span> <span>vs</span> Warpath<br>
+                <span class="winner">Winner: Apex Wolves &mdash; 3-0</span>
+            </div>
+            <div class="meta">
+                <span class="badge badge-verified">Verified</span><br>
+                Hardpoint<br>
+                <time datetime="2026-07-23">July 23, 2026</time>
+            </div>
+        </article>
+
+        <article class="match-card">
+            <h3 class="visually-hidden">Match: Crimson Edge vs Steel Curtain</h3>
+            <div class="teams">
+                Crimson Edge <span>vs</span> Steel Curtain<br>
+                <span class="disputed">Result is being disputed by one team</span>
+            </div>
+            <div class="meta">
+                <span class="badge badge-review">Under Review</span><br>
+                Control<br>
+                <time datetime="2026-07-22">July 22, 2026</time>
+            </div>
+        </article>
+
+        <aside class="callout">
+            Results are verified within 24 hours and disputes are reviewed within 48 hours. See the
+            <a href="rules.html#disputes">rules page</a> for how to file a dispute, or reach staff directly through the
+            <a href="contact.html">contact form</a>.
+        </aside>
+    </section>
+
+</main>
+
+<!-- ===== Site footer ===== -->
+<footer>
+    <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="ladder.html">Ladder</a>
+        <a href="matches.html">Matches</a>
+        <a href="rules.html">Rules</a>
+        <a href="services.html">Support Services</a>
+        <a href="contact.html">Contact</a>
+    </div>
+    <p>&copy; 2026 CombatMatch &mdash; Jesus Cuevas | ITC 2400</p>
+    <p>Banner images from <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a> (royalty-free)</p>
+</footer>
+
+</body>
+</html>

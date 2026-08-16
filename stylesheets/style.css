@@ -1,0 +1,1571 @@
+/* ==========================================================================
+   CombatMatch - Main Stylesheet
+   ITC 2400 Signature Assignment - Third Deliverable
+   Author: Jesus Cuevas
+   --------------------------------------------------------------------------
+   TABLE OF CONTENTS
+     01. Design Tokens (color scheme variables)
+     02. Base / Reset
+     03. Header & Responsive Navigation
+     04. Hero Banner (homepage)
+     05. Page Banners (interior pages)
+     06. Buttons
+     07. Layout & Section Headings
+     08. Stats Bar
+     09. Cards & Card Grid
+     10. Tables (incl. responsive stacking)
+     11. Match Cards & Badges
+     12. Rules Accordion (details/summary)
+     13. Image-Styled Lists (services page)
+     14. Forms & HTML5 Validation Styling
+     15. Contact / Info Panels
+     16. Footer
+     17. Utility Helpers
+     18. RESPONSIVE MEDIA QUERIES
+     19. Motion & Print Preferences
+   ========================================================================== */
+
+
+/* ==========================================================================
+   01. DESIGN TOKENS - one place to control the whole color scheme
+   ========================================================================== */
+:root {
+    --color-bg:            #1a1a1a;   /* page background            */
+    --color-surface:       #222222;   /* cards, panels              */
+    --color-surface-alt:   #1e1e1e;   /* zebra striping             */
+    --color-ink:           #111111;   /* header / footer bars       */
+    --color-border:        #333333;   /* hairline borders           */
+    --color-border-soft:   #2e2e2e;
+
+    --color-brand:         #e8401c;   /* primary orange-red         */
+    --color-brand-dark:    #cc3515;   /* hover state                */
+    --color-accent:        #f0a500;   /* gold accent                */
+    --color-info:          #005fa3;   /* blue accent (Halo tag)     */
+    --color-neutral:       #555555;   /* neutral tag                */
+
+    --color-success:       #2ecc71;
+    --color-danger:        #e74c3c;
+    --color-bronze:        #cd7f32;
+    --color-silver:        #aaaaaa;
+
+    --color-text:          #ffffff;
+    --color-text-muted:    #cccccc;
+    --color-text-dim:      #aaaaaa;
+    --color-text-faint:    #999999;
+    --color-text-fainter:  #777777;
+
+    --font-body: Arial, Helvetica, sans-serif;
+
+    --space-sm: 10px;
+    --space-md: 20px;
+    --space-lg: 40px;
+
+    --radius: 4px;
+    --max-width: 1100px;
+}
+
+
+/* ==========================================================================
+   02. BASE / RESET
+   ========================================================================== */
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-body);
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    margin: 0;
+    padding: 0;
+    line-height: 1.55;
+    -webkit-text-size-adjust: 100%;   /* stop iOS from inflating text */
+}
+
+/* Every image in the site is fluid by default so nothing overflows
+   a narrow viewport. Size and cropping are controlled per component. */
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+a {
+    color: var(--color-brand);
+}
+
+h1, h2, h3, h4 {
+    line-height: 1.2;
+}
+
+/* Visible focus outline for keyboard users on every interactive element */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 2px;
+}
+
+/* Screen-reader only text (used for the mobile nav checkbox label) */
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* Skip link so keyboard users can jump past the nav */
+.skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    background-color: var(--color-brand);
+    color: #ffffff;
+    padding: 10px 18px;
+    z-index: 100;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.skip-link:focus {
+    left: 0;
+}
+
+
+/* ==========================================================================
+   03. HEADER & RESPONSIVE NAVIGATION
+   The nav is identical on every page and links to all six pages.
+   On small screens the checkbox hack turns it into a toggling menu
+   (no JavaScript required, so it works everywhere).
+   ========================================================================== */
+.navbar {
+    background-color: var(--color-ink);
+    border-bottom: 3px solid var(--color-brand);
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    min-height: 90px;
+    position: relative;
+}
+
+.navbar .logo-col {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 18px;
+    border-right: 2px solid #222222;
+    min-width: 110px;
+}
+
+.navbar .logo {
+    text-decoration: none;
+}
+
+.navbar .logo img {
+    height: 48px;
+    width: auto;
+}
+
+.navbar .nav-area {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 0 30px;
+}
+
+.navbar ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.navbar ul li a {
+    display: block;
+    color: var(--color-text-muted);
+    text-decoration: none;
+    font-size: 15px;
+    padding: 10px 14px;
+    border-radius: var(--radius);
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.navbar ul li a:hover,
+.navbar ul li a:focus {
+    background-color: var(--color-brand);
+    color: #ffffff;
+}
+
+.navbar ul li a.active {
+    background-color: var(--color-brand);
+    color: #ffffff;
+}
+
+/* --- Mobile menu toggle: hidden on desktop, revealed in the media query --- */
+.nav-toggle {
+    display: none;                 /* the checkbox itself is never shown */
+}
+
+.nav-toggle-label {
+    display: none;                 /* the hamburger button, shown < 860px */
+    margin-left: auto;
+    margin-right: 20px;
+    padding: 10px 14px;
+    border: 2px solid var(--color-brand);
+    border-radius: var(--radius);
+    color: var(--color-text);
+    cursor: pointer;
+    user-select: none;
+}
+
+.nav-toggle-label .bar {
+    display: block;
+    width: 24px;
+    height: 3px;
+    margin: 4px 0;
+    background-color: var(--color-brand);
+    transition: background-color 0.2s ease;
+}
+
+.nav-toggle-label:hover .bar {
+    background-color: var(--color-accent);
+}
+
+
+/* ==========================================================================
+   04. HERO BANNER (homepage only)
+   ========================================================================== */
+.hero {
+    background-image: url('../images/hero-banner.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    padding: 100px var(--space-lg) 60px var(--space-lg);
+}
+
+.hero-overlay {
+    background-color: rgba(0, 0, 0, 0.65);
+    padding: var(--space-lg);
+    display: inline-block;
+    max-width: 580px;
+    border-left: 4px solid var(--color-brand);
+}
+
+.hero h1 {
+    font-size: 48px;
+    margin-top: 0;
+    margin-bottom: 15px;
+    color: var(--color-text);
+}
+
+.hero h1 span {
+    color: var(--color-brand);
+}
+
+.hero p {
+    font-size: 17px;
+    color: var(--color-text-muted);
+    margin-bottom: 25px;
+}
+
+
+/* ==========================================================================
+   05. PAGE BANNERS (interior pages)
+   Each page sets its own background image via a modifier class so that
+   no background images are declared inline in the HTML.
+   ========================================================================== */
+.page-banner {
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    padding: 80px var(--space-lg) var(--space-lg) var(--space-lg);
+    border-bottom: 3px solid var(--color-brand);
+    /* Inset shadow darkens whatever photo sits behind the banner so the
+       heading stays readable on light images. */
+    box-shadow: inset 0 0 0 9999px rgba(0, 0, 0, 0.55);
+}
+
+.page-banner h1 {
+    font-size: 38px;
+    color: #ffffff;
+    text-shadow: 2px 2px 5px #000000;
+    margin-top: 0;
+    margin-bottom: 8px;
+}
+
+.page-banner p {
+    color: var(--color-text-muted);
+    font-size: 16px;
+    margin: 0;
+    max-width: 720px;
+    text-shadow: 1px 1px 4px #000000;
+}
+
+/* Per-page banner images */
+.banner-ladder   { background-image: url('../images/ladder-banner.jpg'); }
+.banner-matches  { background-image: url('../images/matches-banner.jpg'); }
+.banner-rules    { background-image: url('../images/rules-banner.jpg'); }
+.banner-services { background-image: url('../images/services-banner.jpg'); }
+.banner-contact  { background-image: url('../images/contact-banner.jpg'); }
+
+
+/* ==========================================================================
+   06. BUTTONS
+   ========================================================================== */
+.btn {
+    display: inline-block;
+    padding: 12px 24px;
+    background-color: var(--color-brand);
+    color: #ffffff;
+    text-decoration: none;
+    border-radius: var(--radius);
+    font-weight: bold;
+    font-size: 15px;
+    font-family: var(--font-body);
+    margin-right: var(--space-sm);
+    margin-bottom: var(--space-sm);
+    border: 2px solid var(--color-brand);
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.btn:hover,
+.btn:focus {
+    background-color: var(--color-brand-dark);
+    border-color: var(--color-brand-dark);
+    color: #ffffff;
+}
+
+.btn-outline {
+    background-color: transparent;
+    color: #ffffff;
+    border: 2px solid #ffffff;
+}
+
+.btn-outline:hover,
+.btn-outline:focus {
+    background-color: #ffffff;
+    border-color: #ffffff;
+    color: var(--color-ink);
+}
+
+/* Compact variant used inside cards and table cells */
+.btn-sm {
+    font-size: 13px;
+    padding: 7px 14px;
+}
+
+
+/* ==========================================================================
+   07. LAYOUT & SECTION HEADINGS
+   ========================================================================== */
+.content {
+    padding: var(--space-lg);
+    max-width: var(--max-width);
+    margin: 0 auto;
+}
+
+.section-title {
+    font-size: 26px;
+    color: #ffffff;
+    border-bottom: 2px solid var(--color-brand);
+    padding-bottom: 8px;
+    margin-bottom: 25px;
+}
+
+.section-title.spaced {
+    margin-top: 50px;
+}
+
+.lead {
+    color: var(--color-text-dim);
+    font-size: 15px;
+    margin-bottom: var(--space-md);
+}
+
+/* Page-level jump links */
+.jump-links {
+    margin-bottom: 30px;
+    font-size: 14px;
+    color: var(--color-text-dim);
+}
+
+.jump-links a {
+    color: var(--color-brand);
+    margin: 0 8px;
+    display: inline-block;
+}
+
+/* Filter chips on the ladder page */
+.filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: var(--space-md);
+}
+
+.chip {
+    display: inline-block;
+    padding: 8px 16px;
+    background-color: var(--color-border);
+    color: var(--color-text-muted);
+    border-radius: var(--radius);
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.chip:hover {
+    background-color: #444444;
+    color: #ffffff;
+}
+
+.chip.chip-active {
+    background-color: var(--color-brand);
+    color: #ffffff;
+    font-weight: bold;
+}
+
+
+/* ==========================================================================
+   08. STATS BAR
+   Grid based so it reflows from 4 columns to 2 to 1 automatically.
+   ========================================================================== */
+.stats-bar {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    background-color: var(--color-ink);
+    border: 1px solid var(--color-border);
+    margin-bottom: 35px;
+}
+
+.stat-box {
+    text-align: center;
+    padding: 25px 15px;
+    border-right: 1px solid var(--color-border);
+}
+
+.stat-box:last-child {
+    border-right: none;
+}
+
+.stat-box .number {
+    font-size: 36px;
+    font-weight: bold;
+    color: var(--color-brand);
+    display: block;
+    line-height: 1.1;
+}
+
+.stat-box .label {
+    font-size: 13px;
+    color: var(--color-text-dim);
+    margin-top: 5px;
+    display: block;
+}
+
+
+/* ==========================================================================
+   09. CARDS & CARD GRID
+   auto-fit + minmax means the grid re-columns itself at any width.
+   ========================================================================== */
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: var(--space-md);
+    margin-bottom: var(--space-lg);
+}
+
+/* Two-up grid for wider content blocks */
+.card-grid.grid-2 {
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+}
+
+/* Four-up grid so the game cards fill the row evenly on desktop */
+.card-grid.grid-4 {
+    grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+}
+
+.card {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    border-color: var(--color-brand);
+}
+
+/* figure carries a default browser margin - remove it so the image
+   sits flush against the card edges */
+.card figure {
+    margin: 0;
+}
+
+/* Image size, cropping and opacity are all CSS-controlled */
+.card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    opacity: 0.9;
+    transition: opacity 0.3s ease, transform 0.4s ease;
+}
+
+.card:hover img {
+    opacity: 1;
+    transform: scale(1.04);
+}
+
+.card .card-body {
+    padding: 18px;
+    flex: 1;
+}
+
+.card h3 {
+    font-size: 19px;
+    color: #ffffff;
+    margin-top: 0;
+    margin-bottom: 8px;
+}
+
+.card h3.brand {
+    color: var(--color-brand);
+}
+
+.card p {
+    color: var(--color-text-dim);
+    font-size: 14px;
+    margin-bottom: var(--space-sm);
+}
+
+.card .prize {
+    font-size: 16px;
+    font-weight: bold;
+    color: var(--color-accent);
+    margin-top: var(--space-sm);
+}
+
+/* Tag labels */
+.tag {
+    display: inline-block;
+    background-color: var(--color-brand);
+    color: #ffffff;
+    font-size: 12px;
+    padding: 3px 10px;
+    margin-bottom: var(--space-sm);
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.tag-neutral { background-color: var(--color-neutral); }
+.tag-gold    { background-color: var(--color-accent); color: var(--color-ink); }
+.tag-blue    { background-color: var(--color-info); }
+
+
+/* ==========================================================================
+   10. TABLES
+   Full tables on desktop; below 768px they stack into labelled rows
+   using the data-label attribute so nothing scrolls off screen.
+   ========================================================================== */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: var(--color-surface);
+    margin-bottom: 30px;
+    font-size: 15px;
+}
+
+table thead {
+    background-color: var(--color-ink);
+}
+
+table th {
+    padding: 12px 16px;
+    text-align: left;
+    color: var(--color-text-faint);
+    font-size: 13px;
+    text-transform: uppercase;
+    font-weight: bold;
+    border-bottom: 2px solid var(--color-brand);
+}
+
+table td {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--color-border-soft);
+    color: #dddddd;
+}
+
+table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Status colors */
+.win   { color: var(--color-success); font-weight: bold; }
+.loss  { color: var(--color-danger);  font-weight: bold; }
+.gold  { color: var(--color-accent);  font-weight: bold; }
+.muted { color: var(--color-text-dim); }
+.free  { color: var(--color-success); font-weight: bold; }
+
+/* Rank medal colors */
+.rank        { font-weight: bold; font-size: 18px; }
+.rank-gold   { color: var(--color-accent); }
+.rank-silver { color: var(--color-silver); }
+.rank-bronze { color: var(--color-bronze); }
+
+.team-tag {
+    color: var(--color-text-fainter);
+    font-size: 13px;
+}
+
+.streak-win  { color: var(--color-success); font-weight: bold; }
+
+/* Borderless "spec" tables used inside cards */
+.spec-table {
+    background: none;
+    margin: 0;
+    font-size: 14px;
+}
+
+.spec-table td {
+    border: none;
+    padding: 6px 0;
+}
+
+.spec-table .spec-label {
+    color: var(--color-text-faint);
+    width: 50%;
+}
+
+.spec-table .spec-value-gold {
+    color: var(--color-accent);
+    font-weight: bold;
+    text-align: right;
+}
+
+/* Pricing table */
+.pricing-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+    margin-bottom: var(--space-sm);
+}
+
+.pricing-table th {
+    text-align: left;
+    padding: 10px 14px;
+    color: var(--color-text-faint);
+    font-size: 13px;
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--color-border);
+    background: none;
+}
+
+.pricing-table td {
+    padding: 12px 14px;
+    color: #dddddd;
+    border: none;
+}
+
+.pricing-table tbody tr:nth-child(even) {
+    background-color: var(--color-surface-alt);
+}
+
+.pricing-table .align-right,
+.pricing-table th.align-right {
+    text-align: right;
+    color: var(--color-accent);
+    font-weight: bold;
+}
+
+.pricing-table .align-right.plain {
+    color: var(--color-text-dim);
+    font-weight: normal;
+}
+
+/* Horizontal scroll fallback for any table not set up to stack */
+.table-scroll {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    margin-bottom: 30px;
+}
+
+
+/* ==========================================================================
+   11. MATCH CARDS & BADGES
+   ========================================================================== */
+.match-card {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    padding: 18px 20px;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+}
+
+.match-card.live {
+    border-left: 4px solid var(--color-success);
+}
+
+.match-card .teams {
+    font-size: 16px;
+    font-weight: bold;
+    color: #ffffff;
+}
+
+.match-card .teams span {
+    color: var(--color-text-faint);
+    font-size: 13px;
+    font-weight: normal;
+}
+
+.match-card .teams .winner {
+    color: var(--color-success);
+    font-weight: bold;
+}
+
+.match-card .teams .disputed {
+    color: var(--color-accent);
+}
+
+.match-card .meta {
+    text-align: right;
+    font-size: 13px;
+    color: var(--color-text-faint);
+}
+
+.badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: bold;
+    padding: 3px 10px;
+    border-radius: 3px;
+    text-transform: uppercase;
+}
+
+.live-badge {
+    display: inline-block;
+    background-color: var(--color-success);
+    color: var(--color-ink);
+    font-size: 12px;
+    font-weight: bold;
+    padding: 3px 10px;
+    text-transform: uppercase;
+}
+
+.badge-verified { background-color: var(--color-success); color: var(--color-ink); }
+.badge-review   { background-color: var(--color-accent);  color: var(--color-ink); }
+
+.title-badge {
+    font-size: 13px;
+    vertical-align: middle;
+    margin-left: var(--space-sm);
+}
+
+
+/* ==========================================================================
+   12. RULES ACCORDION (details / summary)
+   ========================================================================== */
+.rule-block {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    margin-bottom: 12px;
+}
+
+.rule-block summary {
+    padding: 16px 18px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    color: #ffffff;
+    list-style: none;
+}
+
+.rule-block summary::-webkit-details-marker {
+    display: none;
+}
+
+.rule-block summary:hover {
+    background-color: #2a2a2a;
+}
+
+.rule-block summary::after {
+    content: ' +';
+    float: right;
+    color: var(--color-brand);
+}
+
+.rule-block[open] summary::after {
+    content: ' \2013';
+}
+
+.rule-body {
+    padding: 16px 18px;
+    border-top: 1px solid var(--color-border);
+    color: #bbbbbb;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.rule-body ul {
+    padding-left: var(--space-md);
+    margin: 0;
+}
+
+.rule-body ul li {
+    margin-bottom: 8px;
+}
+
+
+/* ==========================================================================
+   13. IMAGE-STYLED LISTS (support services page)
+   Ordered list for the major service categories, nested unordered
+   lists for the hours of operation - each with its own SVG bullet.
+   ========================================================================== */
+.service-list {
+    counter-reset: service-counter;
+    list-style: none;
+    margin: 0 0 var(--space-lg) 0;
+    padding: 0;
+}
+
+.service-list > li {
+    counter-increment: service-counter;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-left: 4px solid var(--color-brand);
+    padding: 22px 24px 22px 70px;
+    margin-bottom: var(--space-md);
+    position: relative;
+}
+
+/* The big numbered marker for each major category */
+.service-list > li::before {
+    content: counter(service-counter);
+    position: absolute;
+    left: 18px;
+    top: 22px;
+    width: 36px;
+    height: 36px;
+    line-height: 36px;
+    text-align: center;
+    background-color: var(--color-brand);
+    color: #ffffff;
+    font-size: 18px;
+    font-weight: bold;
+    border-radius: 50%;
+}
+
+.service-list h3 {
+    margin-top: 0;
+    margin-bottom: 6px;
+    font-size: 20px;
+    color: #ffffff;
+}
+
+.service-list .service-desc {
+    color: var(--color-text-dim);
+    font-size: 14px;
+    margin-top: 0;
+    margin-bottom: 14px;
+}
+
+.service-list h4 {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--color-text-faint);
+    margin: 16px 0 8px 0;
+}
+
+/* --- Image-styled unordered lists ------------------------------------- */
+.hours-list,
+.detail-list,
+.location-list,
+.perk-list {
+    padding-left: 26px;
+    margin: 0 0 var(--space-sm) 0;
+    font-size: 14px;
+    color: #cfcfcf;
+}
+
+.hours-list li,
+.detail-list li,
+.location-list li,
+.perk-list li {
+    margin-bottom: 7px;
+    padding-left: 4px;
+}
+
+.hours-list    { list-style-image: url('../images/icons/bullet-clock.svg'); }
+.detail-list   { list-style-image: url('../images/icons/bullet-check.svg'); }
+.location-list { list-style-image: url('../images/icons/bullet-pin.svg');   }
+.perk-list     { list-style-image: url('../images/icons/bullet-star.svg');  }
+
+.hours-list time {
+    color: var(--color-accent);
+    font-weight: bold;
+}
+
+.hours-list .day {
+    color: #ffffff;
+    font-weight: bold;
+}
+
+.service-list a {
+    color: var(--color-brand);
+}
+
+.closed-note {
+    color: var(--color-danger);
+    font-weight: bold;
+}
+
+
+/* ==========================================================================
+   14. FORMS & HTML5 VALIDATION STYLING
+   ========================================================================== */
+.form-panel {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-top: 3px solid var(--color-brand);
+    padding: 28px;
+    margin-bottom: var(--space-lg);
+}
+
+fieldset {
+    border: 1px solid var(--color-border);
+    padding: 20px;
+    margin: 0 0 24px 0;
+}
+
+legend {
+    color: var(--color-brand);
+    font-size: 15px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 0 8px;
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 14px;
+    color: var(--color-text-dim);
+    margin-bottom: 6px;
+    font-weight: bold;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 10px 12px;
+    background-color: var(--color-ink);
+    border: 1px solid #444444;
+    border-radius: var(--radius);
+    color: #ffffff;
+    font-size: 14px;
+    font-family: var(--font-body);
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: var(--color-brand);
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(232, 64, 28, 0.35);
+}
+
+/* Pseudo-label used for radio / checkbox groups that have no single control */
+.form-label-block {
+    display: block;
+    font-size: 14px;
+    color: var(--color-text-dim);
+    margin-bottom: 6px;
+    font-weight: bold;
+}
+
+/* Required-field marker */
+.required {
+    color: var(--color-brand);
+    font-weight: bold;
+}
+
+/* Helper text sits under each control and describes the rule the
+   browser is enforcing (pattern, min, max, length, etc.) */
+.field-hint {
+    display: block;
+    font-size: 12px;
+    color: var(--color-text-fainter);
+    margin-top: 5px;
+}
+
+/* --- JavaScript validation feedback ----------------------------------- */
+/* The .is-valid / .is-invalid classes below are added and removed by
+   scripts/form-validation.js, so the colours the visitor sees are driven
+   by the script's rules rather than by the browser's own bubbles. */
+
+/* Green edge once the script accepts the value */
+.form-group input.is-valid,
+.form-group select.is-valid,
+.form-group textarea.is-valid {
+    border-color: var(--color-success);
+}
+
+/* Red edge when the script rejects the value */
+.form-group input.is-invalid,
+.form-group select.is-invalid,
+.form-group textarea.is-invalid {
+    border-color: var(--color-danger);
+    background-color: rgba(214, 48, 49, 0.08);
+}
+
+/* Inline error message: hidden until the script reveals it */
+.error-text {
+    display: none;
+    font-size: 12px;
+    color: var(--color-danger);
+    margin-top: 5px;
+    font-weight: bold;
+}
+
+.error-text.is-visible {
+    display: block;
+}
+
+/* Summary banner above the form, written by the script on submit */
+.form-summary {
+    display: none;
+    margin-bottom: 22px;
+    padding: 14px 18px;
+    border-radius: 6px;
+    border-left: 5px solid transparent;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+.form-summary.is-error {
+    display: block;
+    background-color: rgba(214, 48, 49, 0.12);
+    border-left-color: var(--color-danger);
+    color: #ffb4b4;
+}
+
+.form-summary.is-success {
+    display: block;
+    background-color: rgba(0, 184, 148, 0.12);
+    border-left-color: var(--color-success);
+    color: #9ff0dc;
+}
+
+/* Radio and checkbox groups */
+.choice-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 6px;
+}
+
+.choice {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    color: #dddddd;
+}
+
+.choice input {
+    width: auto;
+    margin: 0;
+    accent-color: var(--color-brand);
+}
+
+.form-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.form-row .form-group {
+    flex: 1;
+    min-width: 240px;
+}
+
+.form-actions {
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid var(--color-border);
+}
+
+
+/* ==========================================================================
+   15. CONTACT / INFO PANELS
+   ========================================================================== */
+.info-panel {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-left: 4px solid var(--color-accent);
+    padding: 22px 24px;
+    margin-bottom: var(--space-md);
+}
+
+.info-panel h3 {
+    margin-top: 0;
+    margin-bottom: var(--space-sm);
+    color: #ffffff;
+    font-size: 18px;
+}
+
+.info-panel address {
+    font-style: normal;
+    color: #cfcfcf;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.info-panel address a {
+    color: var(--color-brand);
+}
+
+.note {
+    font-size: 13px;
+    color: var(--color-text-fainter);
+}
+
+code {
+    background-color: var(--color-ink);
+    border: 1px solid var(--color-border);
+    padding: 1px 5px;
+    border-radius: 3px;
+    font-size: 0.92em;
+    color: var(--color-accent);
+}
+
+/* Callout box */
+.callout {
+    background-color: rgba(232, 64, 28, 0.12);
+    border: 1px solid var(--color-brand);
+    padding: 16px 20px;
+    margin-bottom: var(--space-md);
+    font-size: 14px;
+    color: #e6e6e6;
+}
+
+
+/* ==========================================================================
+   16. FOOTER
+   ========================================================================== */
+footer {
+    background-color: var(--color-ink);
+    border-top: 3px solid var(--color-brand);
+    padding: 30px var(--space-lg);
+    text-align: center;
+    color: var(--color-text-fainter);
+    font-size: 14px;
+    margin-top: 60px;
+}
+
+footer a {
+    color: var(--color-brand);
+    text-decoration: none;
+}
+
+footer a:hover {
+    text-decoration: underline;
+}
+
+footer p {
+    margin: 6px 0;
+}
+
+.footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-md);
+    margin-bottom: 15px;
+}
+
+.footer-links a {
+    color: var(--color-text-dim);
+}
+
+
+/* ==========================================================================
+   17. UTILITY HELPERS
+   ========================================================================== */
+.mt-0  { margin-top: 0; }
+.mt-30 { margin-top: 30px; }
+.mt-50 { margin-top: 50px; }
+.mb-20 { margin-bottom: var(--space-md); }
+.text-right { text-align: right; }
+
+
+/* ==========================================================================
+   18. RESPONSIVE MEDIA QUERIES
+   The site is built mobile-friendly first through fluid grids, and these
+   breakpoints handle the layout changes that grids alone cannot.
+     - 1024px : tablet landscape
+     -  860px : nav collapses to a toggle menu
+     -  768px : tables stack, stats go 2-up
+     -  480px : single column phone layout
+   ========================================================================== */
+
+/* ---------- Tablet landscape and below ---------- */
+@media screen and (max-width: 1024px) {
+    .content {
+        padding: 30px 24px;
+    }
+
+    .hero {
+        padding: 70px 24px 50px 24px;
+    }
+
+    .hero h1 {
+        font-size: 40px;
+    }
+
+    .page-banner {
+        padding: 60px 24px 30px 24px;
+    }
+
+    .page-banner h1 {
+        font-size: 32px;
+    }
+
+    .stat-box .number {
+        font-size: 30px;
+    }
+}
+
+/* ---------- Collapse the navigation into a toggle menu ---------- */
+@media screen and (max-width: 860px) {
+    .navbar {
+        min-height: 70px;
+    }
+
+    .nav-toggle-label {
+        display: block;            /* show the hamburger */
+    }
+
+    .navbar .nav-area {
+        flex-basis: 100%;
+        order: 3;
+        padding: 0;
+        max-height: 0;             /* collapsed by default */
+        overflow: hidden;
+        transition: max-height 0.3s ease;
+    }
+
+    /* Checkbox is checked -> reveal the menu */
+    .nav-toggle:checked ~ .nav-area {
+        max-height: 500px;
+    }
+
+    .navbar ul {
+        flex-direction: column;
+        width: 100%;
+        gap: 0;
+        border-top: 1px solid var(--color-border);
+    }
+
+    .navbar ul li {
+        width: 100%;
+    }
+
+    .navbar ul li a {
+        border-radius: 0;
+        padding: 14px 24px;
+        border-bottom: 1px solid #1d1d1d;
+        font-size: 16px;
+    }
+}
+
+/* ---------- Tablet portrait / large phone ---------- */
+@media screen and (max-width: 768px) {
+
+    /* Stats drop to two across */
+    .stats-bar {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .stat-box {
+        border-right: 1px solid var(--color-border);
+        border-bottom: 1px solid var(--color-border);
+    }
+
+    .stat-box:nth-child(2n) {
+        border-right: none;
+    }
+
+    .stat-box:nth-last-child(-n+2) {
+        border-bottom: none;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    .hero p {
+        font-size: 16px;
+    }
+
+    .hero-overlay {
+        padding: 24px;
+        display: block;
+        max-width: 100%;
+    }
+
+    .section-title {
+        font-size: 22px;
+    }
+
+    /* --- Stack the data tables into labelled rows --- */
+    .stack-table thead {
+        position: absolute;
+        left: -9999px;              /* hide headers, keep them for AT */
+    }
+
+    .stack-table,
+    .stack-table tbody,
+    .stack-table tr,
+    .stack-table td {
+        display: block;
+        width: 100%;
+    }
+
+    .stack-table tr {
+        background-color: var(--color-surface);
+        border: 1px solid var(--color-border);
+        margin-bottom: 14px;
+        padding: 6px 0;
+    }
+
+    .stack-table td {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 14px;
+        text-align: right;
+        padding: 10px 16px;
+        border-bottom: 1px solid var(--color-border-soft);
+    }
+
+    .stack-table td:last-child {
+        border-bottom: none;
+    }
+
+    /* The label comes from the data-label attribute on each cell */
+    .stack-table td::before {
+        content: attr(data-label);
+        font-size: 12px;
+        text-transform: uppercase;
+        font-weight: bold;
+        color: var(--color-text-faint);
+        text-align: left;
+        flex: 0 0 45%;
+    }
+
+    .stack-table.pricing-table tbody tr:nth-child(even) {
+        background-color: var(--color-surface);
+    }
+
+    /* Match cards go vertical */
+    .match-card {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .match-card .meta {
+        text-align: left;
+    }
+
+    /* Services: pull the numbered marker inline */
+    .service-list > li {
+        padding: 20px 18px 20px 18px;
+    }
+
+    .service-list > li::before {
+        position: static;
+        display: inline-block;
+        margin-bottom: var(--space-sm);
+    }
+
+    .form-row {
+        flex-direction: column;
+        gap: 0;
+    }
+
+    footer {
+        padding: 24px 20px;
+        margin-top: var(--space-lg);
+    }
+}
+
+/* ---------- Phones ---------- */
+@media screen and (max-width: 480px) {
+    .content {
+        padding: 24px 16px;
+    }
+
+    .hero {
+        padding: 50px 16px 40px 16px;
+    }
+
+    .hero h1 {
+        font-size: 26px;
+    }
+
+    .page-banner {
+        padding: 40px 16px 24px 16px;
+    }
+
+    .page-banner h1 {
+        font-size: 24px;
+    }
+
+    .page-banner p {
+        font-size: 14px;
+    }
+
+    /* Stats stack completely */
+    .stats-bar {
+        grid-template-columns: 1fr;
+    }
+
+    .stat-box {
+        border-right: none;
+        border-bottom: 1px solid var(--color-border);
+        padding: 18px 12px;
+    }
+
+    .stat-box:last-child {
+        border-bottom: none;
+    }
+
+    .stat-box .number {
+        font-size: 26px;
+    }
+
+    /* Cards go single column and shorter images */
+    .card-grid,
+    .card-grid.grid-2 {
+        grid-template-columns: 1fr;
+    }
+
+    .card img {
+        height: 150px;
+    }
+
+    /* Full-width buttons are easier to tap */
+    .btn {
+        display: block;
+        width: 100%;
+        text-align: center;
+        margin-right: 0;
+    }
+
+    .btn-sm {
+        display: inline-block;
+        width: auto;
+    }
+
+    .navbar .logo-col {
+        min-width: 90px;
+        padding: 10px 12px;
+    }
+
+    .navbar .logo img {
+        height: 38px;
+    }
+
+    .form-panel,
+    fieldset {
+        padding: 16px;
+    }
+
+    .section-title {
+        font-size: 20px;
+    }
+
+    .stack-table td {
+        flex-direction: column;
+        align-items: flex-start;
+        text-align: left;
+        gap: 2px;
+    }
+
+    .stack-table td::before {
+        flex: none;
+    }
+
+    .footer-links {
+        flex-direction: column;
+        gap: var(--space-sm);
+    }
+}
+
+/* ---------- Very wide screens ---------- */
+@media screen and (min-width: 1600px) {
+    .content {
+        max-width: 1280px;
+    }
+}
+
+
+/* ==========================================================================
+   19. MOTION & PRINT PREFERENCES
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+@media print {
+    body {
+        background: #ffffff;
+        color: #000000;
+    }
+
+    .navbar,
+    .hero,
+    .page-banner,
+    footer,
+    .btn {
+        display: none;
+    }
+}

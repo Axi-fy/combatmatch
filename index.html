@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="CombatMatch is the competitive ladder and match-finding hub for Call of Duty, Warzone, Counter-Strike 2 and Halo Infinite teams.">
+    <meta name="author" content="Jesus Cuevas">
+    <title>Home | CombatMatch Competitive Gaming Ladder</title>
+    <link rel="stylesheet" href="stylesheets/style.css">
+</head>
+<body>
+
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<!-- ===== Site header and navigation (identical on every page) ===== -->
+<header>
+    <nav class="navbar" aria-label="Main navigation">
+        <div class="logo-col">
+            <a href="index.html" class="logo"><img src="images/logo.jpg" alt="CombatMatch home"></a>
+        </div>
+
+        <input type="checkbox" id="nav-toggle" class="nav-toggle">
+        <label for="nav-toggle" class="nav-toggle-label">
+            <span class="visually-hidden">Toggle navigation menu</span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </label>
+
+        <div class="nav-area">
+            <ul>
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="ladder.html">Ladder</a></li>
+                <li><a href="matches.html">Matches</a></li>
+                <li><a href="rules.html">Rules</a></li>
+                <li><a href="services.html">Support Services</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+</header>
+
+<!-- ===== Hero banner ===== -->
+<section class="hero">
+    <div class="hero-overlay">
+        <h1>Welcome to <span>CombatMatch</span></h1>
+        <p>The competitive hub for Call of Duty players. Register your team, find opponents, climb the ladder, and settle disputes all in one place.</p>
+        <a href="ladder.html" class="btn">View Ladder</a>
+        <a href="matches.html" class="btn btn-outline">Find a Match</a>
+    </div>
+</section>
+
+<main class="content" id="main-content">
+
+    <!-- Season snapshot -->
+    <section aria-label="Season statistics">
+        <div class="stats-bar">
+            <div class="stat-box">
+                <span class="number">12,840</span>
+                <span class="label">Registered Players</span>
+            </div>
+            <div class="stat-box">
+                <span class="number">3,210</span>
+                <span class="label">Active Teams</span>
+            </div>
+            <div class="stat-box">
+                <span class="number">48K</span>
+                <span class="label">Matches Played</span>
+            </div>
+            <div class="stat-box">
+                <span class="number">$24K</span>
+                <span class="label">Prize Pool This Season</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Active games -->
+    <section aria-labelledby="active-games">
+        <h2 class="section-title" id="active-games">Active Games</h2>
+
+        <div class="card-grid grid-4">
+
+            <article class="card">
+                <figure>
+                    <img src="images/bo7.jpg" alt="Black Ops 7 competitive lobby">
+                </figure>
+                <div class="card-body">
+                    <span class="tag">Featured</span>
+                    <h3>Black Ops 7</h3>
+                    <p>Search and Destroy, Hardpoint, and CTF. 4v4 team format with CDL rules.</p>
+                    <p>4,200 teams registered</p>
+                    <p class="prize">Prize Pool: $12,000</p>
+                </div>
+            </article>
+
+            <article class="card">
+                <figure>
+                    <img src="images/warzone.jpg" alt="Warzone battle royale drop">
+                </figure>
+                <div class="card-body">
+                    <span class="tag tag-neutral">Battle Royale</span>
+                    <h3>Warzone</h3>
+                    <p>Solo, Duos, and Quads available. Points scored by placement and kills over 6 rounds.</p>
+                    <p>2,900 squads registered</p>
+                    <p class="prize">Prize Pool: $8,000</p>
+                </div>
+            </article>
+
+            <article class="card">
+                <figure>
+                    <img src="images/cs2.jpg" alt="Counter-Strike 2 bomb site">
+                </figure>
+                <div class="card-body">
+                    <span class="tag tag-gold">New Title</span>
+                    <h3>Counter-Strike 2</h3>
+                    <p>5v5 competitive. Bomb defusal and hostage maps on the official Valve map pool.</p>
+                    <p>1,600 teams registered</p>
+                    <p class="prize">Prize Pool: $4,000</p>
+                </div>
+            </article>
+
+            <article class="card">
+                <figure>
+                    <img src="images/halo.jpg" alt="Halo Infinite arena match">
+                </figure>
+                <div class="card-body">
+                    <span class="tag tag-blue">Halo</span>
+                    <h3>Halo Infinite</h3>
+                    <p>4v4 arena with Slayer, CTF, and Oddball. Classic Halo competitive ruleset.</p>
+                    <p>980 teams registered</p>
+                    <p class="prize">Prize Pool: $2,500</p>
+                </div>
+            </article>
+
+        </div>
+    </section>
+
+    <!-- Featured tournaments -->
+    <section aria-labelledby="featured-tournaments">
+        <h2 class="section-title" id="featured-tournaments">Featured Tournaments</h2>
+
+        <div class="card-grid grid-2">
+
+            <article class="card">
+                <div class="card-body">
+                    <span class="tag">Registration Open</span>
+                    <h3>Summer Showdown 2026</h3>
+                    <p>Double elimination bracket. 32 teams. Best of five grand finals. Live on Twitch.</p>
+                    <table class="spec-table">
+                        <caption class="visually-hidden">Summer Showdown 2026 tournament details</caption>
+                        <tbody>
+                            <tr>
+                                <td class="spec-label">Start Date</td>
+                                <td><time datetime="2026-07-18">July 18, 2026</time></td>
+                            </tr>
+                            <tr>
+                                <td class="spec-label">Format</td>
+                                <td>Double Elimination</td>
+                            </tr>
+                            <tr>
+                                <td class="spec-label">Team Size</td>
+                                <td>4v4</td>
+                            </tr>
+                            <tr>
+                                <td class="spec-label">Entry Fee</td>
+                                <td class="gold">$25 per team</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p class="prize">$6,000 Prize Pool</p>
+                    <a href="contact.html#contact-form" class="btn btn-sm">Register Now</a>
+                </div>
+            </article>
+
+            <article class="card">
+                <div class="card-body">
+                    <span class="tag tag-neutral">Warzone</span>
+                    <h3>Open Invitational &ndash; Quads</h3>
+                    <p>4-man squads compete over six rounds. Placement and kills decide the winner.</p>
+                    <table class="spec-table">
+                        <caption class="visually-hidden">Open Invitational tournament details</caption>
+                        <tbody>
+                            <tr>
+                                <td class="spec-label">Start Date</td>
+                                <td><time datetime="2026-08-02">August 2, 2026</time></td>
+                            </tr>
+                            <tr>
+                                <td class="spec-label">Format</td>
+                                <td>Round Robin</td>
+                            </tr>
+                            <tr>
+                                <td class="spec-label">Team Size</td>
+                                <td>4-person Squad</td>
+                            </tr>
+                            <tr>
+                                <td class="spec-label">Entry Fee</td>
+                                <td class="gold">$15 per team</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p class="prize">$3,200 Prize Pool</p>
+                    <a href="matches.html" class="btn btn-outline btn-sm">View Details</a>
+                </div>
+            </article>
+
+        </div>
+    </section>
+
+    <!-- What the platform offers -->
+    <section aria-labelledby="what-we-offer">
+        <h2 class="section-title" id="what-we-offer">What CombatMatch Offers</h2>
+
+        <div class="card-grid">
+            <article class="card">
+                <div class="card-body">
+                    <h3 class="brand">Ladder Rankings</h3>
+                    <p>Live standings updated after every verified match. Track your team through the divisions all season.</p>
+                    <a href="ladder.html" class="btn btn-outline btn-sm">Open Ladder</a>
+                </div>
+            </article>
+            <article class="card">
+                <div class="card-body">
+                    <h3 class="brand">Match Scheduler</h3>
+                    <p>Post open challenges, accept match tickets, and set game times. Everything tracked on the platform.</p>
+                    <a href="matches.html" class="btn btn-outline btn-sm">Find Matches</a>
+                </div>
+            </article>
+            <article class="card">
+                <div class="card-body">
+                    <h3 class="brand">Dispute System</h3>
+                    <p>Report match result issues to platform staff. They review evidence and make a ruling within 48 hours.</p>
+                    <a href="rules.html" class="btn btn-outline btn-sm">Read Rules</a>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- Side note -->
+    <aside class="callout">
+        <strong>New to the platform?</strong> Our <a href="services.html">support services page</a> lists every help desk,
+        coaching clinic, and venue partner with full hours of operation. Still stuck? <a href="contact.html">Send us a message</a>
+        and a staff member will reply within one business day.
+    </aside>
+
+</main>
+
+<!-- ===== Site footer ===== -->
+<footer>
+    <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="ladder.html">Ladder</a>
+        <a href="matches.html">Matches</a>
+        <a href="rules.html">Rules</a>
+        <a href="services.html">Support Services</a>
+        <a href="contact.html">Contact</a>
+    </div>
+    <p>&copy; 2026 CombatMatch &mdash; Jesus Cuevas | ITC 2400</p>
+    <p>Banner images from <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a> (free to use)</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Contact the CombatMatch staff. JavaScript-validated enquiry form for team registration, disputes, venue bookings and general support.">
+    <meta name="author" content="Jesus Cuevas">
+    <title>Contact Us | CombatMatch</title>
+    <link rel="stylesheet" href="stylesheets/style.css">
+</head>
+<body>
+
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<!-- ===== Site header and navigation (identical on every page) ===== -->
+<header>
+    <nav class="navbar" aria-label="Main navigation">
+        <div class="logo-col">
+            <a href="index.html" class="logo"><img src="images/logo.jpg" alt="CombatMatch home"></a>
+        </div>
+
+        <input type="checkbox" id="nav-toggle" class="nav-toggle">
+        <label for="nav-toggle" class="nav-toggle-label">
+            <span class="visually-hidden">Toggle navigation menu</span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </label>
+
+        <div class="nav-area">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="ladder.html">Ladder</a></li>
+                <li><a href="matches.html">Matches</a></li>
+                <li><a href="rules.html">Rules</a></li>
+                <li><a href="services.html">Support Services</a></li>
+                <li><a href="contact.html" class="active">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+</header>
+
+<!-- ===== Page banner ===== -->
+<section class="page-banner banner-contact">
+    <h1>Contact CombatMatch</h1>
+    <p>Register a team, book the venue, or reach platform staff. Every field below is checked by JavaScript before the form can be sent.</p>
+</section>
+
+<main class="content" id="main-content">
+
+    <p class="lead">
+        Fields marked with an asterisk <span class="required">*</span> are required. The form is checked by
+        JavaScript (<code>scripts/form-validation.js</code>): the first letter of your first name, last name and
+        city is converted to uppercase automatically, and your ZIP code and email address are tested against
+        validation rules. Anything that fails is highlighted in red with a message underneath, and nothing is
+        submitted until every rule passes.
+    </p>
+
+    <!-- ===== The validated contact form ===== -->
+    <section aria-labelledby="enquiry-form-heading">
+        <h2 class="section-title" id="enquiry-form-heading">Send Us a Message</h2>
+
+        <div class="form-panel">
+
+            <!-- Written by scripts/form-validation.js on submit -->
+            <p class="form-summary" id="form-summary" aria-live="polite"></p>
+
+            <form action="#" method="post" id="contact-form">
+
+                <!-- ===== Group 1: who you are ===== -->
+                <fieldset>
+                    <legend>Your Details</legend>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="first-name">First Name <span class="required">*</span></label>
+                            <input type="text" id="first-name" name="first-name"
+                                   placeholder="Jesus"
+                                   autocomplete="given-name"
+                                   required
+                                   minlength="2" maxlength="40"
+                                   pattern="[A-Za-z'\- ]{2,40}"
+                                   title="Letters, spaces, apostrophes and hyphens only. Between 2 and 40 characters.">
+                            <small class="field-hint">2&ndash;40 characters, letters only. The first letter is capitalised for you.</small>
+                            <span class="error-text" id="first-name-error"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="last-name">Last Name <span class="required">*</span></label>
+                            <input type="text" id="last-name" name="last-name"
+                                   placeholder="Cuevas"
+                                   autocomplete="family-name"
+                                   required
+                                   minlength="2" maxlength="40"
+                                   pattern="[A-Za-z'\- ]{2,40}"
+                                   title="Letters, spaces, apostrophes and hyphens only. Between 2 and 40 characters.">
+                            <small class="field-hint">2&ndash;40 characters, letters only. The first letter is capitalised for you.</small>
+                            <span class="error-text" id="last-name-error"></span>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="email">Email Address <span class="required">*</span></label>
+                            <input type="email" id="email" name="email"
+                                   placeholder="you@example.com"
+                                   autocomplete="email"
+                                   required
+                                   maxlength="80"
+                                   title="Enter a complete email address, for example player@example.com">
+                            <small class="field-hint">We reply to this address within one business day.</small>
+                            <span class="error-text" id="email-error"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="confirm-email">Confirm Email <span class="required">*</span></label>
+                            <input type="email" id="confirm-email" name="confirm-email"
+                                   placeholder="you@example.com"
+                                   required
+                                   maxlength="80"
+                                   title="Re-type the same email address.">
+                            <small class="field-hint">Re-type your address so we do not lose your reply.</small>
+                            <span class="error-text" id="confirm-email-error"></span>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" name="phone"
+                                   placeholder="719-555-0142"
+                                   autocomplete="tel"
+                                   pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}"
+                                   title="Use the format 719-555-0142 (three digits, three digits, four digits).">
+                            <small class="field-hint">Optional. Format: 719-555-0142</small>
+                            <span class="error-text" id="phone-error"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="city">City <span class="required">*</span></label>
+                            <input type="text" id="city" name="city"
+                                   placeholder="Colorado Springs"
+                                   autocomplete="address-level2"
+                                   required
+                                   minlength="2" maxlength="50"
+                                   title="Letters, spaces, hyphens, periods and apostrophes only.">
+                            <small class="field-hint">Each word is capitalised for you, e.g. &ldquo;colorado springs&rdquo; becomes &ldquo;Colorado Springs&rdquo;.</small>
+                            <span class="error-text" id="city-error"></span>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="state">State <span class="required">*</span></label>
+                            <input type="text" id="state" name="state"
+                                   placeholder="CO"
+                                   autocomplete="address-level1"
+                                   required
+                                   maxlength="2"
+                                   title="Two-letter state abbreviation, for example CO.">
+                            <small class="field-hint">Two letters. Converted to uppercase automatically.</small>
+                            <span class="error-text" id="state-error"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="zip">ZIP Code <span class="required">*</span></label>
+                            <input type="text" id="zip" name="zip"
+                                   placeholder="80903"
+                                   autocomplete="postal-code"
+                                   inputmode="numeric"
+                                   required
+                                   maxlength="10"
+                                   pattern="[0-9]{5}(-[0-9]{4})?"
+                                   title="Five digits, or five digits plus four, for example 80903 or 80903-1525.">
+                            <small class="field-hint">5 digits (80903) or ZIP+4 (80903-1525).</small>
+                            <span class="error-text" id="zip-error"></span>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <!-- ===== Group 2: team information ===== -->
+                <fieldset>
+                    <legend>Team Information</legend>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="team-name">Team Name</label>
+                            <input type="text" id="team-name" name="team-name"
+                                   placeholder="Phantom Force"
+                                   maxlength="30"
+                                   title="Up to 30 characters.">
+                            <small class="field-hint">Optional. Leave blank if you are an unrostered solo player.</small>
+                            <span class="error-text" id="team-name-error"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="team-tag">Team Tag</label>
+                            <input type="text" id="team-tag" name="team-tag"
+                                   placeholder="PHTM"
+                                   pattern="[A-Z]{2,5}"
+                                   maxlength="5"
+                                   title="2 to 5 uppercase letters, no numbers or symbols.">
+                            <small class="field-hint">2&ndash;5 letters, converted to uppercase automatically.</small>
+                            <span class="error-text" id="team-tag-error"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="roster-size">Roster Size</label>
+                            <input type="number" id="roster-size" name="roster-size"
+                                   placeholder="4"
+                                   min="1" max="8" step="1"
+                                   title="Between 1 and 8 players.">
+                            <small class="field-hint">Whole number between 1 and 8.</small>
+                            <span class="error-text" id="roster-size-error"></span>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="game">Primary Game <span class="required">*</span></label>
+                            <select id="game" name="game" required
+                                    title="Choose the title your enquiry relates to.">
+                                <option value="">Select a game&hellip;</option>
+                                <option value="bo7">Black Ops 7</option>
+                                <option value="warzone">Warzone</option>
+                                <option value="cs2">Counter-Strike 2</option>
+                                <option value="halo">Halo Infinite</option>
+                                <option value="other">Other / Not game specific</option>
+                            </select>
+                            <small class="field-hint">Required so your message reaches the right admin.</small>
+                            <span class="error-text" id="game-error"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="region">Region <span class="required">*</span></label>
+                            <input type="text" id="region" name="region"
+                                   list="region-options"
+                                   placeholder="NA-West"
+                                   required
+                                   maxlength="20"
+                                   title="Pick a region from the list or type your own.">
+                            <datalist id="region-options">
+                                <option value="NA-East"></option>
+                                <option value="NA-Central"></option>
+                                <option value="NA-West"></option>
+                                <option value="EU-West"></option>
+                                <option value="EU-North"></option>
+                                <option value="LATAM"></option>
+                                <option value="APAC"></option>
+                            </datalist>
+                            <small class="field-hint">Start typing to pick from the list of supported regions.</small>
+                            <span class="error-text" id="region-error"></span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="team-site">Team Website or Stream</label>
+                        <input type="url" id="team-site" name="team-site"
+                               placeholder="https://twitch.tv/yourteam"
+                               title="Must be a full web address beginning with http:// or https://">
+                        <small class="field-hint">Optional. Must start with http:// or https://</small>
+                        <span class="error-text" id="team-site-error"></span>
+                    </div>
+                </fieldset>
+
+                <!-- ===== Group 3: the enquiry ===== -->
+                <fieldset>
+                    <legend>Your Enquiry</legend>
+
+                    <div class="form-group">
+                        <label for="subject">Subject <span class="required">*</span></label>
+                        <input type="text" id="subject" name="subject"
+                               placeholder="Roster change before Saturday's cup"
+                               required
+                               minlength="5" maxlength="80"
+                               title="Between 5 and 80 characters.">
+                        <small class="field-hint">5&ndash;80 characters.</small>
+                        <span class="error-text" id="subject-error"></span>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="preferred-date">Preferred Reply Date</label>
+                            <input type="date" id="preferred-date" name="preferred-date"
+                                   min="2026-07-25" max="2026-12-31"
+                                   title="Choose a date between 25 July 2026 and 31 December 2026.">
+                            <small class="field-hint">Optional. Must fall within the current season.</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="preferred-time">Preferred Reply Time</label>
+                            <input type="time" id="preferred-time" name="preferred-time"
+                                   min="09:00" max="21:00"
+                                   title="Support desk hours are 9:00 AM to 9:00 PM Mountain Time.">
+                            <small class="field-hint">Optional. Desk hours are 9:00 AM &ndash; 9:00 PM MT.</small>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <span class="form-label-block">Enquiry Type <span class="required">*</span></span>
+                        <div class="choice-group">
+                            <label class="choice"><input type="radio" name="enquiry-type" value="registration" required> Team registration</label>
+                            <label class="choice"><input type="radio" name="enquiry-type" value="dispute"> Match dispute</label>
+                            <label class="choice"><input type="radio" name="enquiry-type" value="booking"> Venue booking</label>
+                            <label class="choice"><input type="radio" name="enquiry-type" value="technical"> Technical problem</label>
+                            <label class="choice"><input type="radio" name="enquiry-type" value="other"> Something else</label>
+                        </div>
+                        <small class="field-hint">Choose one. Required.</small>
+                        <span class="error-text" id="enquiry-type-error"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <span class="form-label-block">How Should We Reply?</span>
+                        <div class="choice-group">
+                            <label class="choice"><input type="checkbox" name="reply-method" value="email" checked> Email</label>
+                            <label class="choice"><input type="checkbox" name="reply-method" value="phone"> Phone call</label>
+                            <label class="choice"><input type="checkbox" name="reply-method" value="discord"> Discord DM</label>
+                        </div>
+                        <small class="field-hint">Select as many as you like.</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Message <span class="required">*</span></label>
+                        <textarea id="message" name="message" rows="7"
+                                  placeholder="Describe your question in detail. Include match IDs, team names, or dates where relevant."
+                                  required
+                                  minlength="20" maxlength="1200"
+                                  title="Please write at least 20 characters so we can help properly."></textarea>
+                        <small class="field-hint">Minimum 20 characters, maximum 1200.</small>
+                        <span class="error-text" id="message-error"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="choice">
+                            <input type="checkbox" id="agree" name="agree" value="yes" required
+                                   title="You must accept the platform rules before submitting.">
+                            I have read and accept the <a href="rules.html">platform rules</a> <span class="required">*</span>
+                        </label>
+                        <small class="field-hint">Required. The form will not submit until this is ticked.</small>
+                        <span class="error-text" id="agree-error"></span>
+                    </div>
+                </fieldset>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn">Send Message</button>
+                    <button type="reset" class="btn btn-outline">Clear Form</button>
+                    <p class="note">
+                        This is a coursework demonstration form. Validation is performed in JavaScript
+                        (<code>scripts/form-validation.js</code>) using regular expressions and a submit handler,
+                        with HTML5 attributes kept as a second layer &mdash; no data is stored or sent.
+                    </p>
+                </div>
+
+            </form>
+        </div>
+    </section>
+
+    <!-- ===== Other ways to reach us ===== -->
+    <section aria-labelledby="other-contact">
+        <h2 class="section-title spaced" id="other-contact">Other Ways to Reach Us</h2>
+
+        <div class="card-grid grid-2">
+
+            <article class="info-panel">
+                <h3>Venue &amp; Mailing Address</h3>
+                <address>
+                    CombatMatch LAN Centre<br>
+                    124 East Kiowa Street<br>
+                    Colorado Springs, CO 80903<br>
+                    Phone: <a href="tel:+17195550142">719-555-0142</a><br>
+                    Email: <a href="mailto:support@combatmatch.com">support@combatmatch.com</a>
+                </address>
+            </article>
+
+            <article class="info-panel">
+                <h3>Support Desk Hours</h3>
+                <ul class="hours-list">
+                    <li><span class="day">Monday &ndash; Thursday:</span> <time datetime="09:00">9:00 AM</time> &ndash; <time datetime="21:00">9:00 PM</time></li>
+                    <li><span class="day">Friday &amp; Saturday:</span> <time datetime="09:00">9:00 AM</time> &ndash; <time datetime="23:30">11:30 PM</time></li>
+                    <li><span class="day">Sunday:</span> <time datetime="11:00">11:00 AM</time> &ndash; <time datetime="18:00">6:00 PM</time></li>
+                </ul>
+                <p class="note">Full details on the <a href="services.html">support services page</a>.</p>
+            </article>
+
+        </div>
+
+        <aside class="callout">
+            <strong>Filing a match dispute?</strong> Disputes must be submitted within 2 hours of a result being
+            posted, and this form is not a substitute for the dispute system. Read the
+            <a href="rules.html#disputes">dispute procedure</a> first.
+        </aside>
+    </section>
+
+</main>
+
+<!-- ===== Site footer ===== -->
+<footer>
+    <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="ladder.html">Ladder</a>
+        <a href="matches.html">Matches</a>
+        <a href="rules.html">Rules</a>
+        <a href="services.html">Support Services</a>
+        <a href="contact.html">Contact</a>
+    </div>
+    <p>&copy; 2026 CombatMatch &mdash; Jesus Cuevas | ITC 2400</p>
+    <p>Banner images from <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a> (royalty-free)</p>
+</footer>
+
+<!-- ===== JavaScript form validation ===== -->
+<script src="scripts/form-validation.js"></script>
+
+</body>
+</html>
